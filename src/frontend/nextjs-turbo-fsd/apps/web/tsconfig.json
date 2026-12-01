@@ -1,0 +1,15 @@
+{
+  "extends": "@workspace/typescript-config/nextjs.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"],
+      "@workspace/ui": ["../../packages/ui/src/index.ts"],
+      "@workspace/ui/atoms/*": ["../../packages/ui/src/components/atoms/*"],
+      "@workspace/ui/molecules/*": ["../../packages/ui/src/components/molecules/*"],
+      "@workspace/ui/organisms/*": ["../../packages/ui/src/components/organisms/*"],
+      "@workspace/ui/*": ["../../packages/ui/src/*"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", ".next/dev/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}

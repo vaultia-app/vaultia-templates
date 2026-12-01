@@ -10,6 +10,7 @@ Skills read these templates **live from `main`** every time they need them, so a
 |---|---|---|
 | `requirements/docs-starter` | `product-requirements` | Standard `docs/` structure for product requirements: overview, business model, requirements, one file per feature, working notes |
 | `frontend/base-ui-react-kit` | Not yet used by a skill | React UI kit to copy into `packages/ui`: ~60 Base UI + Tailwind v4 + `cva` components (atoms, molecules, organisms), DTCG tokens with generated themes, English and Vietnamese locale. Rules for agents in its `AGENTS.md` |
+| `frontend/nextjs-turbo-fsd` | Not yet used by a skill | Monorepo skeleton: Next.js App Router + Turborepo + Feature-Sliced Design, shared ESLint (FSD public API + design-token rules) and TypeScript configs, Steiger, one worked example; `packages/ui` is filled with `frontend/base-ui-react-kit`. Rules for agents in its `AGENTS.md` |
 
 Templates live in `src/`; a template's ID is its path inside `src/`. Every template is listed in [`manifest.json`](manifest.json).
 
