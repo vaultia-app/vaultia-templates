@@ -1,0 +1,12 @@
+# Dependencies, build output, caches
+node_modules
+.next
+.turbo
+dist
+out
+*.tsbuildinfo
+bun.lock
+
+# Generated files
+next-env.d.ts
+**/shared/i18n/generated

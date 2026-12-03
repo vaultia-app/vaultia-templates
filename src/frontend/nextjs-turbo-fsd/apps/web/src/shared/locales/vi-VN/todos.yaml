@@ -1,0 +1,45 @@
+# Todos: the todo list page and its actions.
+# Before editing, read the localization guide: packages/i18n/README.md
+# Comments give translators context. Keep them in every locale and do not translate them.
+
+# Browser tab title of the todo list page.
+metadata_title: Công việc
+# Page heading.
+title: Công việc
+# Heading of the card that holds the list.
+tasks_title: Danh sách
+# {completed} is the number of finished todos; {total} is the number of all todos.
+completed_count: Đã hoàn thành {completed, number}/{total, number}
+# Shown when the list has no todos.
+empty: Chưa có công việc nào. Hãy thêm mới ở phía trên.
+# Form for adding a todo.
+form:
+  # Placeholder text inside the title field.
+  placeholder: Thêm công việc mới…
+  # Accessible label of the title field.
+  title_label: Tên công việc
+  # Accessible label of the priority picker.
+  priority_label: Độ ưu tiên
+  # Submit button.
+  submit: Thêm
+  # Submit button text while saving.
+  submitting: Đang thêm…
+  # Toast shown after a todo is added.
+  added_toast: Đã thêm công việc
+# Actions on one todo in the list.
+actions:
+  # Delete button.
+  delete: Xóa
+  # Delete button text while deleting.
+  deleting: Đang xóa…
+  # Toast shown after a todo is deleted.
+  deleted_toast: Đã xóa công việc
+  # Accessible label of an unchecked checkbox. {title} is the todo title.
+  mark_complete: Đánh dấu “{title}” hoàn thành
+  # Accessible label of a checked checkbox. {title} is the todo title.
+  mark_incomplete: Đánh dấu “{title}” chưa hoàn thành
+# Priority names, shown in the picker and in the badge.
+priority:
+  low: Thấp
+  medium: Trung bình
+  high: Cao

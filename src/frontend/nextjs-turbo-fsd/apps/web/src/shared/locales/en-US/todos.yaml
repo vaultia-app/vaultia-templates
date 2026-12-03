@@ -1,0 +1,45 @@
+# Todos: the todo list page and its actions.
+# Before editing, read the localization guide: packages/i18n/README.md
+# Comments give translators context. Keep them in every locale and do not translate them.
+
+# Browser tab title of the todo list page.
+metadata_title: Todos
+# Page heading.
+title: Todos
+# Heading of the card that holds the list.
+tasks_title: Tasks
+# {completed} is the number of finished todos; {total} is the number of all todos.
+completed_count: '{completed, number} of {total, number} completed'
+# Shown when the list has no todos.
+empty: No todos yet. Add one above to get started.
+# Form for adding a todo.
+form:
+  # Placeholder text inside the title field.
+  placeholder: Add a new task…
+  # Accessible label of the title field.
+  title_label: Todo title
+  # Accessible label of the priority picker.
+  priority_label: Priority
+  # Submit button.
+  submit: Add todo
+  # Submit button text while saving.
+  submitting: Adding…
+  # Toast shown after a todo is added.
+  added_toast: Todo added
+# Actions on one todo in the list.
+actions:
+  # Delete button.
+  delete: Delete
+  # Delete button text while deleting.
+  deleting: Deleting…
+  # Toast shown after a todo is deleted.
+  deleted_toast: Todo deleted
+  # Accessible label of an unchecked checkbox. {title} is the todo title.
+  mark_complete: Mark “{title}” as complete
+  # Accessible label of a checked checkbox. {title} is the todo title.
+  mark_incomplete: Mark “{title}” as incomplete
+# Priority names, shown in the picker and in the badge.
+priority:
+  low: Low
+  medium: Medium
+  high: High

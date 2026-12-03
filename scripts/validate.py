@@ -4,7 +4,8 @@
 Checks:
   * manifest.json is valid JSON with a supported schema.
   * Every template ID is a lowercase kebab-case path and its folder src/<id>/ exists.
-  * Every listed file exists, and no file inside a template folder is left unlisted.
+  * Every listed file exists, and no file inside a template folder is left unlisted
+    (git-ignored files, such as build output generated locally, are skipped).
   * Relative Markdown links inside each template resolve.
 
 Standard library only. Exit code 1 on any error.
@@ -14,6 +15,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -24,6 +26,23 @@ LINK = re.compile(r"\]\(([^)\s]+)\)")
 FENCE = re.compile(r"```.*?```", re.S)
 IGNORED_DIRS = {"node_modules", ".turbo", "dist", ".next"}
 IGNORED_FILES = {".DS_Store", "bun.lock", "bun.lockb", "package-lock.json", "pnpm-lock.yaml", "yarn.lock", "tsconfig.tsbuildinfo"}
+
+
+def git_ignored(root: Path, paths: list[Path]) -> set[Path]:
+    """The paths that .gitignore excludes. Empty when git is unavailable or root is not a repository."""
+    if not paths:
+        return set()
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(root), "check-ignore", "--stdin"],
+            input="\n".join(str(p) for p in paths),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except OSError:
+        return set()
+    return {Path(line) for line in result.stdout.splitlines() if line}
 
 
 def validate(root: Path = ROOT) -> list[str]:
@@ -64,11 +83,13 @@ def validate(root: Path = ROOT) -> list[str]:
                 errors.append(f"{where}: invalid file path {rel!r}")
             elif not (folder / rel).is_file():
                 errors.append(f"{where}: listed file {rel} does not exist")
-        actual = {
-            str(p.relative_to(folder))
+        candidates = [
+            p
             for p in folder.rglob("*")
             if p.is_file() and p.name not in IGNORED_FILES and not IGNORED_DIRS.intersection(p.relative_to(folder).parts)
-        }
+        ]
+        ignored = git_ignored(root, candidates)
+        actual = {str(p.relative_to(folder)) for p in candidates if p not in ignored}
         for rel in sorted(actual - set(files)):
             errors.append(f"{where}: {rel} exists but is not listed in files")
         for doc in folder.rglob("*.md"):

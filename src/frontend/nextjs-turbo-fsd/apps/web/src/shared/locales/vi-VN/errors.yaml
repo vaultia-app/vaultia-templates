@@ -1,0 +1,37 @@
+# Errors: messages shown to users when a request fails. Keys are the error codes of @packages/contracts;
+# `fields` holds the per-field codes of validation_failed.
+# Before editing, read the localization guide: packages/i18n/README.md
+# Comments give translators context. Keep them in every locale and do not translate them.
+
+# The request was malformed.
+bad_request: Yêu cầu chưa hợp lệ. Vui lòng thử lại.
+# One or more form fields are invalid. Field-level messages are shown next to each field.
+validation_failed: Vui lòng kiểm tra lại các trường được đánh dấu.
+# The user is not signed in, or the session expired.
+unauthenticated: Vui lòng đăng nhập để tiếp tục.
+# The user is signed in but not allowed to do this.
+forbidden: Bạn không có quyền thực hiện thao tác này.
+# The requested item does not exist (any more).
+not_found: Không tìm thấy nội dung bạn yêu cầu.
+# The change clashes with the current state, e.g. someone else edited the same item.
+conflict: Dữ liệu vừa được người khác thay đổi. Hãy tải lại và thử lần nữa.
+# Too many requests in a short time.
+rate_limited: Bạn thao tác quá nhanh. Vui lòng đợi một lát rồi thử lại.
+# An unexpected server error.
+internal: Hệ thống gặp sự cố. Vui lòng thử lại.
+# The server or a service it depends on is down or overloaded.
+service_unavailable: Dịch vụ tạm thời không khả dụng. Vui lòng thử lại sau.
+# The request took too long.
+timeout: Yêu cầu mất quá nhiều thời gian. Vui lòng thử lại.
+# The device is offline or the server could not be reached.
+network_error: Không thể kết nối. Hãy kiểm tra mạng và thử lại.
+# Fallback for any other error.
+unknown: Đã có lỗi xảy ra. Vui lòng thử lại.
+# Messages shown under a form field. Keys are field error codes from validation schemas and the server.
+fields:
+  # The field is empty.
+  required: Vui lòng nhập trường này.
+  # The text is longer than allowed.
+  too_long: Nội dung quá dài.
+  # Fallback for any other field problem.
+  invalid: Giá trị không hợp lệ.
