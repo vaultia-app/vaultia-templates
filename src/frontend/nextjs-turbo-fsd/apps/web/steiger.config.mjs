@@ -9,5 +9,13 @@ export default defineConfig([
       // page only are flagged. Turn it on once the app has a few screens to catch premature slices.
       'fsd/insignificant-slice': 'off'
     }
+  },
+  {
+    // Data-only segment: YAML locale folders compiled by i18n-messages into shared/i18n/generated.
+    // No code imports it, so it has no index.ts.
+    files: ['./src/shared/locales/**'],
+    rules: {
+      'fsd/public-api': 'off'
+    }
   }
 ]);

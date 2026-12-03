@@ -1,0 +1,28 @@
+# Errors: messages shown to users when a request fails. Keys are the error codes of @packages/contracts.
+# Before editing, read the localization guide: packages/i18n/README.md
+# Comments give translators context. Keep them in every locale and do not translate them.
+
+# The request was malformed.
+bad_request: Something about this request was not right. Please try again.
+# One or more form fields are invalid. Field-level messages are shown next to each field.
+validation_failed: Please check the highlighted fields.
+# The user is not signed in, or the session expired.
+unauthenticated: Please sign in to continue.
+# The user is signed in but not allowed to do this.
+forbidden: You don’t have permission to do this.
+# The requested item does not exist (any more).
+not_found: We couldn’t find what you were looking for.
+# The change clashes with the current state, e.g. someone else edited the same item.
+conflict: This was changed by someone else. Refresh and try again.
+# Too many requests in a short time.
+rate_limited: Too many attempts. Please wait a moment and try again.
+# An unexpected server error.
+internal: Something went wrong on our side. Please try again.
+# The server or a service it depends on is down or overloaded.
+service_unavailable: The service is temporarily unavailable. Please try again shortly.
+# The request took too long.
+timeout: The request took too long. Please try again.
+# The device is offline or the server could not be reached.
+network_error: Can’t connect. Check your internet connection and try again.
+# Fallback for any other error.
+unknown: Something went wrong. Please try again.

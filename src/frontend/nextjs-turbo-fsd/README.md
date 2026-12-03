@@ -2,7 +2,7 @@
 
 A skeleton monorepo for frontend apps: **Next.js (App Router)** apps organized with **Feature-Sliced Design**, sharing one UI kit and one set of **design tokens** through **Turborepo** workspaces.
 
-It contains structure and one worked example (an `order` entity, a list page, a detail page, and a "cancel order" action), not a product. Delete the example once your first real slice exists.
+It contains structure and one worked example (a `todo` entity, add/toggle/delete actions, and a todo list page), not a product. Delete the example once your first real slice exists.
 
 ## Start a project
 
@@ -23,33 +23,41 @@ bun run dev
 .
 ├── apps/
 │   └── web/                      Next.js app (copy it for a second app, e.g. apps/admin)
-│       ├── app/                  Next routing only: layouts and pages that re-export from src/pages
+│       ├── app/                  Next routing only: layouts, pages, and API routes re-exporting from src/
 │       ├── pages/README.md       empty on purpose: keeps Next from reading src/pages as a router
 │       └── src/                  Feature-Sliced Design
-│           ├── app/              providers, global styles
+│           ├── app/              providers, global styles, api-routes (Route Handlers)
 │           ├── pages/            one slice per screen: data loading + composition
-│           ├── widgets/          large self-contained blocks (shell, tables)
-│           ├── features/         user actions with business value (cancel-order)
-│           ├── entities/         business objects: model, api, ui (order)
-│           └── shared/           api client, config, routes, lib; no business logic
+│           ├── widgets/          large self-contained blocks (shell, todo-list)
+│           ├── features/         user actions with business value (manage-todo)
+│           ├── entities/         business objects: model, api, ui (todo)
+│           └── shared/           api client, db queries, config, routes, lib; no business logic
 ├── packages/
 │   ├── ui/                       @workspace/ui: UI kit + design tokens (DTCG → CSS variables)
-│   ├── eslint-config/            @workspace/eslint-config: base, next (FSD + token rules)
-│   └── typescript-config/        @workspace/typescript-config: base, nextjs, react-library
+│   ├── i18n/                     @packages/i18n: next-intl setup, locale detection, message CLI
+│   ├── contracts/                @packages/contracts: transport-agnostic error contract + HTTP/Server Action adapters
+│   └── tooling/                  development tool configs, one package per tool
+│       ├── eslint-config/        @workspace/eslint-config: base, next (FSD + token rules, Prettier-compatible)
+│       └── typescript-config/    @workspace/typescript-config: base, nextjs, react-library
 ├── turbo.json
 └── package.json                  workspaces, root scripts
 ```
 
 ## How the pieces fit
 
-**Routing vs. screens.** Next owns URLs, FSD owns code. A route file is one line:
+**Routing vs. screens.** Next owns URLs, FSD owns code. A route file re-exports from `src/pages` (including `metadata` when static) or `src/app/api-routes`:
 
 ```tsx
-// apps/web/app/(dashboard)/orders/page.tsx
-export { OrdersPage as default } from '@/pages/orders';
+// apps/web/app/(dashboard)/todos/page.tsx
+export { TodosPage as default, metadata } from '@/pages/todos';
 ```
 
-Route-only exports such as `metadata`, `generateMetadata`, `revalidate`, `loading.tsx`, and `error.tsx` stay in `app/`.
+```ts
+// apps/web/app/api/health/route.ts
+export { getHealth as GET } from '@/app/api-routes';
+```
+
+App-level Next.js files such as `middleware.ts` (or `proxy.ts`), `instrumentation.ts`, `loading.tsx`, `error.tsx`, and `generateMetadata` stay in `apps/web/` / `apps/web/app/`. For heavy backend logic or many endpoints, prefer a separate `packages/*` or backend app in the monorepo rather than growing `src/app/api-routes`.
 
 **Layers.** A module imports only from layers below it:
 
@@ -61,11 +69,11 @@ Slices in the same layer never import each other. Everything outside a slice goe
 
 **Design tokens.** Tokens live in `packages/ui/src/tokens/tokens.json` (W3C DTCG) in three tiers:
 
-| Tier | Example | Who uses it |
-|---|---|---|
-| Primitive | `brand.600`, `neutral.200` | only semantic tokens |
-| Semantic | `primary`, `muted-foreground`, `border`, `success` | components and apps, as Tailwind classes (`bg-primary`) |
-| Theme | `[data-theme='<name>']`, `.dark` | generated CSS in `packages/ui/src/styles/themes/` |
+| Tier      | Example                                            | Who uses it                                             |
+| --------- | -------------------------------------------------- | ------------------------------------------------------- |
+| Primitive | `brand.600`, `neutral.200`                         | only semantic tokens                                    |
+| Semantic  | `primary`, `muted-foreground`, `border`, `success` | components and apps, as Tailwind classes (`bg-primary`) |
+| Theme     | `[data-theme='<name>']`, `.dark`                   | generated CSS in `packages/ui/src/styles/themes/`       |
 
 Change a brand by editing tokens and running `bun run theme:build` in `packages/ui`, never by editing components. Apps never use hex colors or raw palette classes (`bg-blue-600`); the ESLint config rejects them. Move tokens to their own `packages/tokens` only when a second consumer appears (email templates, React Native, a server-side chart renderer).
 
@@ -76,7 +84,9 @@ Change a brand by editing tokens and running `bun run theme:build` in `packages/
 ```bash
 bun run lint         # ESLint (Next + FSD public API + token rules) and Steiger (full FSD rules)
 bun run typecheck    # next typegen + tsc
-bun run check        # lint + typecheck + theme:check, through Turborepo
+bun run format       # Prettier: format every file
+bun run test         # package unit tests (bun test)
+bun run check        # lint + typecheck + theme:check + test (Turborepo) + prettier --check
 bun run build
 ```
 

@@ -1,0 +1,10 @@
+# Home page.
+# Before editing, read the localization guide: packages/i18n/README.md
+# Comments give translators context. Keep them in every locale and do not translate them.
+
+# Card heading on the home page.
+title: Xin chào
+# Card subtitle. Product and technology names are not translated.
+description: Next.js + Turborepo + Feature-Sliced Design + design tokens.
+# Link to the todo list.
+view_todos: Xem danh sách công việc
