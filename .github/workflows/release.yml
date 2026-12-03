@@ -1,0 +1,122 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v0.1.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'vaultia-app/vaultia-templates' && github.actor == 'chitrung252' && github.triggering_actor == 'chitrung252' && (github.event_name == 'push' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    environment: release
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+      - name: Check tag, version, and changelog
+        run: |
+          set -euo pipefail
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Expected a release tag in vX.Y.Z format"
+            exit 1
+          fi
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "::error::Manual releases must run from main"
+            exit 1
+          fi
+          python scripts/release_notes.py --check-tag "$RELEASE_TAG"
+          if git show-ref --verify --quiet "refs/tags/$RELEASE_TAG"; then
+            if [ "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")" != "$(git rev-parse HEAD)" ]; then
+              echo "::error::Tag already points to another commit"
+              exit 1
+            fi
+          fi
+
+      - name: Validate manifest and templates
+        run: python scripts/validate.py
+      - name: Validate React kit
+        working-directory: src/frontend/base-ui-react-kit
+        run: |
+          bun install
+          bun run typecheck
+          bun run theme:check
+      - name: Build template archives
+        run: |
+          python scripts/build_templates.py
+          cd release-assets
+          sha256sum -c checksums.sha256
+      - name: Create protected tag if needed
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+        run: |
+          set -euo pipefail
+          if git show-ref --verify --quiet "refs/tags/$RELEASE_TAG"; then
+            exit 0
+          fi
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::RELEASE_TOKEN is required to create a protected tag"
+            exit 1
+          fi
+          if [ "$(gh api user --jq .login)" != "chitrung252" ]; then
+            echo "::error::RELEASE_TOKEN must belong to the release owner"
+            exit 1
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+            -f "ref=refs/tags/$RELEASE_TAG" -f "sha=$(git rev-parse HEAD)" --silent
+          git tag "$RELEASE_TAG" HEAD
+
+      - name: Write release notes
+        run: |
+          python scripts/release_notes.py "$RELEASE_TAG" > "$RUNNER_TEMP/notes.md"
+          repo_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          previous=$(git describe --tags --abbrev=0 --match 'v*.*.*' "$RELEASE_TAG^" 2>/dev/null || true)
+          if [ -n "$previous" ]; then
+            link="$repo_url/compare/$previous...$RELEASE_TAG"
+          else
+            link="$repo_url/commits/$RELEASE_TAG"
+          fi
+          printf '\n**Full Changelog**: %s\n' "$link" >> "$RUNNER_TEMP/notes.md"
+      - name: Create or update the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="$RELEASE_TAG"
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null || true)" = false ]; then
+            echo "Release already published; skipping duplicate tag-triggered publication."
+            exit 0
+          fi
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release edit "$tag" --title "$tag" --notes-file "$RUNNER_TEMP/notes.md"
+          else
+            gh release create "$tag" --draft --verify-tag --title "$tag" --notes-file "$RUNNER_TEMP/notes.md"
+          fi
+          for file in release-assets/*.zip release-assets/checksums.sha256; do
+            for attempt in 1 2 3 4 5; do
+              if gh release upload "$tag" "$file" --clobber; then break; fi
+              if [ "$attempt" -eq 5 ]; then exit 1; fi
+              sleep $((attempt * 5))
+            done
+          done
+          gh release edit "$tag" --draft=false --latest
