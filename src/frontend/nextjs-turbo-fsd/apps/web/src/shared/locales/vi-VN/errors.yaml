@@ -1,4 +1,5 @@
-# Errors: messages shown to users when a request fails. Keys are the error codes of @packages/contracts.
+# Errors: messages shown to users when a request fails. Keys are the error codes of @packages/contracts;
+# `fields` holds the per-field codes of validation_failed.
 # Before editing, read the localization guide: packages/i18n/README.md
 # Comments give translators context. Keep them in every locale and do not translate them.
 
@@ -26,3 +27,11 @@ timeout: Yêu cầu mất quá nhiều thời gian. Vui lòng thử lại.
 network_error: Không thể kết nối. Hãy kiểm tra mạng và thử lại.
 # Fallback for any other error.
 unknown: Đã có lỗi xảy ra. Vui lòng thử lại.
+# Messages shown under a form field. Keys are field error codes from validation schemas and the server.
+fields:
+  # The field is empty.
+  required: Vui lòng nhập trường này.
+  # The text is longer than allowed.
+  too_long: Nội dung quá dài.
+  # Fallback for any other field problem.
+  invalid: Giá trị không hợp lệ.

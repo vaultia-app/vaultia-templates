@@ -1,4 +1,4 @@
-# Common: strings shared by every screen (sidebar, header, language picker).
+# Common: strings shared by every screen (sidebar, header, breadcrumb, language picker).
 # Before editing, read the localization guide: packages/i18n/README.md
 # Comments give translators context. Keep them in every locale and do not translate them.
 
@@ -10,6 +10,10 @@ nav:
   label: Menu chính
   home: Trang chủ
   todos: Công việc
+# Breadcrumb trail in the header. Step names come from each page.
+breadcrumb:
+  # Accessible label of the trail.
+  label: Đường dẫn trang
 # Language picker. Language names come from the i18n config, not from this file.
 language:
   # Accessible label of the language picker.

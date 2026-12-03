@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@workspace/ui';
 
 import { routes } from '@/shared/config';
+import { SetBreadcrumbs } from '@/shared/ui';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('home');
@@ -12,9 +13,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export async function HomePage() {
   const t = await getTranslations('home');
+  const tCommon = await getTranslations('common');
 
   return (
     <Card className='max-w-md'>
+      <SetBreadcrumbs items={[{ label: tCommon('nav.home') }]} />
       <CardHeader>
         <CardTitle>{t('title')}</CardTitle>
         <CardDescription>{t('description')}</CardDescription>

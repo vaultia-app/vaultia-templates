@@ -1,63 +1,84 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useId } from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
 import { Input, LoadingButton, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@workspace/ui';
 import { toast } from 'sonner';
 
-import type { TodoPriority } from '@/entities/todo';
-import { useErrorMessage } from '@/shared/lib';
+import { TODO_PRIORITIES } from '@/entities/todo';
+import { applyFieldErrors, useErrorMessage, useFieldErrorMessage } from '@/shared/lib';
 
 import { addTodoAction } from '../api/todo-actions';
+import { type AddTodoInput, addTodoSchema, type AddTodoValues } from '../model/add-todo-schema';
 
 export function AddTodoForm() {
   const t = useTranslations('todos');
   const errorMessage = useErrorMessage();
-  const [title, setTitle] = useState('');
-  const [priority, setPriority] = useState<TodoPriority>('medium');
-  const [pending, startTransition] = useTransition();
+  const fieldErrorMessage = useFieldErrorMessage();
+  const titleErrorId = useId();
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const trimmed = title.trim();
-    if (!trimmed) return;
+  const {
+    register,
+    control,
+    handleSubmit,
+    reset,
+    setError,
+    formState: { errors, isSubmitting }
+  } = useForm<AddTodoInput, unknown, AddTodoValues>({
+    resolver: zodResolver(addTodoSchema),
+    defaultValues: { title: '', priority: 'medium' }
+  });
 
-    startTransition(async () => {
-      const result = await addTodoAction(trimmed, priority);
-      if (!result.ok) {
-        toast.error(errorMessage(result.error));
-        return;
-      }
-      setTitle('');
-      toast.success(t('form.added_toast'));
-    });
+  async function onSubmit(values: AddTodoValues) {
+    const result = await addTodoAction(values);
+    if (!result.ok) {
+      // Field problems go next to their field; anything else is a toast.
+      if (!applyFieldErrors(result.error, setError)) toast.error(errorMessage(result.error));
+      return;
+    }
+    reset({ title: '', priority: values.priority });
+    toast.success(t('form.added_toast'));
   }
 
   return (
-    <form onSubmit={handleSubmit} className='flex flex-col gap-2 sm:flex-row'>
-      <Input
-        value={title}
-        onChange={(event) => setTitle(event.target.value)}
-        placeholder={t('form.placeholder')}
-        disabled={pending}
-        aria-label={t('form.title_label')}
-        className='flex-1'
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className='flex flex-col gap-2 sm:flex-row sm:items-start'>
+      <div className='flex flex-1 flex-col gap-1'>
+        <Input
+          {...register('title')}
+          placeholder={t('form.placeholder')}
+          readOnly={isSubmitting}
+          aria-label={t('form.title_label')}
+          aria-invalid={errors.title ? true : undefined}
+          aria-describedby={errors.title ? titleErrorId : undefined}
+          className='aria-invalid:border-destructive'
+        />
+        {errors.title && (
+          <p id={titleErrorId} role='alert' className='text-sm text-destructive'>
+            {fieldErrorMessage(errors.title.message)}
+          </p>
+        )}
+      </div>
+      <Controller
+        control={control}
+        name='priority'
+        render={({ field }) => (
+          <Select value={field.value} onValueChange={(value) => value && field.onChange(value)} disabled={isSubmitting}>
+            <SelectTrigger className='w-full sm:w-36' aria-label={t('form.priority_label')}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {TODO_PRIORITIES.map((priority) => (
+                <SelectItem key={priority} value={priority}>
+                  {t(`priority.${priority}`)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
       />
-      <Select
-        value={priority}
-        onValueChange={(value) => value && setPriority(value as TodoPriority)}
-        disabled={pending}
-      >
-        <SelectTrigger className='w-full sm:w-36' aria-label={t('form.priority_label')}>
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value='low'>{t('priority.low')}</SelectItem>
-          <SelectItem value='medium'>{t('priority.medium')}</SelectItem>
-          <SelectItem value='high'>{t('priority.high')}</SelectItem>
-        </SelectContent>
-      </Select>
-      <LoadingButton type='submit' loading={pending} loadingText={t('form.submitting')} disabled={!title.trim()}>
+      <LoadingButton type='submit' loading={isSubmitting} loadingText={t('form.submitting')}>
         {t('form.submit')}
       </LoadingButton>
     </form>
