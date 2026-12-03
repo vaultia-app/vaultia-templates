@@ -9,6 +9,7 @@ export type {
   I18nOptions,
   LocaleCookieOptions,
   LocaleOption,
+  LocalePrefixMode,
   MessagesLoader,
   MessageTree,
   WidenMessages

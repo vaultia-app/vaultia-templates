@@ -20,6 +20,15 @@ export default defineConfig([
       'no-restricted-imports': [
         'error',
         {
+          // Locale-aware navigation: keeps the locale prefix when the app's i18n config puts it in the URL.
+          paths: [
+            { name: 'next/link', message: "Use Link from '@packages/i18n/navigation'." },
+            {
+              name: 'next/navigation',
+              importNames: ['redirect', 'permanentRedirect', 'usePathname', 'useRouter'],
+              message: "Use the locale-aware version from '@packages/i18n/navigation'."
+            }
+          ],
           patterns: [
             {
               group: ['@/pages/*/*', '@/widgets/*/*', '@/features/*/*', '@/entities/*/*', '@/shared/*/*'],

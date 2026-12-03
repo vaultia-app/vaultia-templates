@@ -2,7 +2,7 @@
 
 Drop-in internationalization for Next.js apps, built on [next-intl](https://next-intl.dev). An app declares its locales and messages; this package handles locale detection, the locale cookie, message loading, the client provider, locale switching, and message validation.
 
-The locale is stored in a cookie and URLs carry no locale prefix. Message files follow the [Sveltia CMS localization conventions](https://github.com/sveltia/sveltia-cms/blob/main/src/lib/locales/README.md).
+By default the locale is stored in a cookie and URLs carry no locale prefix; set `localePrefix` to put it in the URL instead (see [Locale in the URL](#locale-in-the-url)). Message files follow the [Sveltia CMS localization conventions](https://github.com/sveltia/sveltia-cms/blob/main/src/lib/locales/README.md).
 
 ## Set up an app
 
@@ -56,30 +56,33 @@ The locale is stored in a cookie and URLs carry no locale prefix. Message files 
 
    The defaults are `--config src/shared/i18n/i18n.config.ts`, `--locales src/shared/locales`, and `--out <config dir>/generated`. Add the output folder to `.gitignore`.
 
-Then use next-intl as usual: `useTranslations('todos')` in Client Components, `await getTranslations('todos')` in Server Components. TypeScript rejects unknown keys and missing ICU arguments.
+Then use next-intl as usual: `useTranslations('todos')` in Client Components, `await getTranslations('todos')` in Server Components. TypeScript rejects unknown keys and missing ICU arguments. Navigate with `Link`, `useRouter`, `usePathname`, and `redirect` from `@packages/i18n/navigation`, not from Next: they add the locale prefix when there is one (ESLint enforces this).
 
 ## API
 
-| Entry                   | Exports                                                                                  | Runs in           |
-| ----------------------- | ---------------------------------------------------------------------------------------- | ----------------- |
-| `@packages/i18n`        | `defineI18n`, `isLocale`, `matchLocale`, `parseAcceptLanguage`, `toLocaleOptions`, types | anywhere          |
-| `@packages/i18n/plugin` | `withI18n(nextConfig, { config })`                                                       | `next.config.ts`  |
-| `@packages/i18n/server` | `I18nProvider`, `getLocale`                                                              | Server Components |
-| `@packages/i18n/client` | `useLocaleSwitcher()`, `useLocaleOptions()`                                              | Client Components |
-| `i18n-messages` (bin)   | `build`, `check`, `watch`                                                                | CLI               |
+| Entry                       | Exports                                                                                  | Runs in           |
+| --------------------------- | ---------------------------------------------------------------------------------------- | ----------------- |
+| `@packages/i18n`            | `defineI18n`, `isLocale`, `matchLocale`, `parseAcceptLanguage`, `toLocaleOptions`, types | anywhere          |
+| `@packages/i18n/plugin`     | `withI18n(nextConfig, { config })`                                                       | `next.config.ts`  |
+| `@packages/i18n/server`     | `I18nProvider`, `getLocale`, `setRouteLocale`, `localizePath`                            | Server Components |
+| `@packages/i18n/client`     | `useLocaleSwitcher()`, `useLocaleOptions()`                                              | Client Components |
+| `@packages/i18n/navigation` | `Link`, `redirect`, `permanentRedirect`, `useRouter`, `usePathname`, `getPathname`       | anywhere          |
+| `@packages/i18n/proxy`      | `i18nProxy`                                                                              | `proxy.ts`        |
+| `i18n-messages` (bin)       | `build`, `check`, `watch`                                                                | CLI               |
 
 `useLocaleSwitcher()` is headless: it returns `{ locale, options, pending, switchTo }`, and the app renders it with its own UI kit.
 
 ### `defineI18n` options
 
-| Option          | Default                                        | Purpose                                                                                                |
-| --------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `locales`       | required                                       | Locale codes (BCP 47 with region: `en-US`, `vi-VN`). Each one is a folder under the locales directory. |
-| `defaultLocale` | required                                       | Used when neither the cookie nor `Accept-Language` matches.                                            |
-| `sourceLocale`  | `defaultLocale`                                | Locale every translation mirrors.                                                                      |
-| `messages`      | required                                       | One loader per locale.                                                                                 |
-| `names`         | each language's own name (`Intl.DisplayNames`) | Labels for the language picker.                                                                        |
-| `cookie`        | `{ name: 'NEXT_LOCALE', maxAge: 1 year }`      | Locale cookie.                                                                                         |
+| Option          | Default                                        | Purpose                                                                                                              |
+| --------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `locales`       | required                                       | Locale codes (BCP 47 with region: `en-US`, `vi-VN`). Each one is a folder under the locales directory.               |
+| `defaultLocale` | required                                       | Used when neither the cookie nor `Accept-Language` matches.                                                          |
+| `sourceLocale`  | `defaultLocale`                                | Locale every translation mirrors.                                                                                    |
+| `messages`      | required                                       | One loader per locale.                                                                                               |
+| `names`         | each language's own name (`Intl.DisplayNames`) | Labels for the language picker. "English", not "American English", unless two locales share a language.              |
+| `localePrefix`  | `'never'`                                      | `'never'`, `'always'`, or `'as-needed'`: whether URLs carry the locale. See [Locale in the URL](#locale-in-the-url). |
+| `cookie`        | `{ name: 'NEXT_LOCALE', maxAge: 1 year }`      | Locale cookie.                                                                                                       |
 
 ## How it works
 
@@ -89,14 +92,53 @@ src/
 ├── next/
 │   ├── plugin/      withI18n: registers request-config with next-intl and aliases @i18n/app-config to the app's config
 │   ├── app-config/  The only module that reads the app's config (through the alias)
-│   ├── request/     next-intl request config: locale = cookie → Accept-Language → default; loads messages
+│   ├── routing/     the app's config as next-intl routing (locales, localePrefix, cookie)
+│   ├── navigation/  locale-aware Link, router, redirect (next-intl createNavigation)
+│   ├── proxy/       i18nProxy: next-intl middleware with a prefix, a pass-through without
+│   ├── request/     next-intl request config: locale = URL → cookie → Accept-Language → default; loads messages
 │   ├── actions/     switchLocale server action: sets the cookie
-│   ├── server/      I18nProvider
+│   ├── server/      I18nProvider, setRouteLocale, localizePath
 │   └── client/      useLocaleSwitcher, useLocaleOptions
 └── cli/       i18n-messages: read locale folders → checks → render → write
 ```
 
 The CLI writes `<locale>.ts` for each locale and `next-intl.d.ts`, which types next-intl's `AppConfig` from the app's config and source messages.
+
+## Locale in the URL
+
+`localePrefix` in `defineI18n` chooses where the locale lives:
+
+| `localePrefix`      | URLs                               | Locale comes from                                        | Live route tree       |
+| ------------------- | ---------------------------------- | -------------------------------------------------------- | --------------------- |
+| `'never'` (default) | `/todos`                           | cookie → `Accept-Language` → default                     | `app/(…)` at the root |
+| `'always'`          | `/en-US/todos`, `/vi-VN/todos`     | the URL; bare URLs redirect (cookie → header → default)  | `app/[locale]/`       |
+| `'as-needed'`       | `/todos` (default), `/vi-VN/todos` | the URL; the default locale is rewritten, not redirected | `app/[locale]/`       |
+
+To put the locale in the URL:
+
+1. Set `localePrefix: 'always'` (or `'as-needed'`) in `i18n.config.ts`.
+2. Add `proxy.ts` at the app root. It redirects bare URLs to `/<locale>/…` (cookie → `Accept-Language` → default):
+
+   ```ts
+   export { i18nProxy as proxy } from '@packages/i18n/proxy';
+
+   export const config = { matcher: '/((?!api|_next|_vercel|.*\\..*).*)' };
+   ```
+
+3. Move the page routes under `app/[locale]/` (for example `app/[locale]/(dashboard)/todos/page.tsx`). Its layout validates the segment and sets the request locale:
+
+   ```tsx
+   import { setRouteLocale } from '@packages/i18n/server';
+
+   export default async function LocaleLayout({ children, params }: LayoutProps<'/[locale]'>) {
+     setRouteLocale((await params).locale); // 404 for an unknown locale
+     return children;
+   }
+   ```
+
+The root `app/layout.tsx` (`<html lang>`, providers) stays where it is and serves both modes.
+
+Nothing else changes: `Link` and `useRouter` from `@packages/i18n/navigation` add the prefix, `useLocaleSwitcher()` moves to the same page under the new locale, and `localizePath(href)` gives the current URL of a path for `revalidatePath()`. Route Handlers stay outside `app/[locale]`; the proxy matcher skips `/api`.
 
 ## Message files
 

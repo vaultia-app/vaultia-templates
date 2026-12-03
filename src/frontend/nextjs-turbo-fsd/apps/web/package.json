@@ -8,7 +8,9 @@
     "start": "next start",
     "messages:build": "i18n-messages build",
     "messages:watch": "i18n-messages watch",
-    "lint": "i18n-messages check && eslint . && steiger ./src",
+    "lint": "i18n-messages check && eslint .",
+    "fsd:check": "steiger ./src",
+    "fsd:fix": "steiger ./src --fix",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {

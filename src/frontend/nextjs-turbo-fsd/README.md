@@ -25,8 +25,9 @@ bun run dev
 │   └── web/                      Next.js app (copy it for a second app, e.g. apps/admin)
 │       ├── app/                  Next routing only: layouts, pages, and API routes re-exporting from src/
 │       ├── pages/README.md       empty on purpose: keeps Next from reading src/pages as a router
+│       ├── types/vaultia.d.ts    global types outside FSD: the Vaultia namespace (Vaultia.ContractError…)
 │       └── src/                  Feature-Sliced Design
-│           ├── app/              providers, global styles, api-routes (Route Handlers)
+│           ├── app/              providers, global styles, layouts (compose widgets), api-routes (Route Handlers)
 │           ├── pages/            one slice per screen: data loading + composition
 │           ├── widgets/          large self-contained blocks (shell, todo-list)
 │           ├── features/         user actions with business value (manage-todo)
@@ -59,6 +60,8 @@ export { getHealth as GET } from '@/app/api-routes';
 
 App-level Next.js files such as `middleware.ts` (or `proxy.ts`), `instrumentation.ts`, `loading.tsx`, `error.tsx`, and `generateMetadata` stay in `apps/web/` / `apps/web/app/`. For heavy backend logic or many endpoints, prefer a separate `packages/*` or backend app in the monorepo rather than growing `src/app/api-routes`.
 
+**Locale in the URL (optional).** URLs carry no locale (`/todos`); the locale comes from a cookie and the language picker. A public site that needs one URL per language (`/en-US/pricing`, for SEO) sets `localePrefix: 'always'` in `apps/web/src/shared/i18n/i18n.config.ts`, adds `proxy.ts`, and moves its routes under `app/[locale]/`: see "Locale in the URL" in `packages/i18n/README.md`.
+
 **Layers.** A module imports only from layers below it:
 
 ```text
@@ -82,7 +85,8 @@ Change a brand by editing tokens and running `bun run theme:build` in `packages/
 ## Checks
 
 ```bash
-bun run lint         # ESLint (Next + FSD public API + token rules) and Steiger (full FSD rules)
+bun run lint         # ESLint (Next + FSD public API + token rules) and the locale message check
+bun run fsd:check    # Steiger: full Feature-Sliced Design rules (layers, slices, public APIs); fsd:fix in apps/web auto-fixes
 bun run typecheck    # next typegen + tsc
 bun run format       # Prettier: format every file
 bun run test         # package unit tests (bun test)

@@ -11,8 +11,9 @@
     "dev": "turbo run dev",
     "build": "turbo run build",
     "lint": "turbo run lint",
+    "fsd:check": "turbo run fsd:check",
     "typecheck": "turbo run typecheck",
-    "check": "turbo run lint typecheck theme:check test && prettier --check .",
+    "check": "turbo run lint fsd:check typecheck theme:check test && prettier --check .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "turbo run test"

@@ -13,6 +13,7 @@ export function defineI18n<const L extends string>(options: I18nOptions<L>): I18
     sourceLocale: options.sourceLocale ?? options.defaultLocale,
     messages: options.messages,
     names: options.names ?? {},
+    localePrefix: options.localePrefix ?? 'never',
     cookie: { ...DEFAULT_COOKIE, ...options.cookie }
   };
 }

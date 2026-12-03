@@ -1,8 +1,14 @@
-import Link from 'next/link';
+import type { Metadata } from 'next';
+import { Link } from '@packages/i18n/navigation';
 import { getTranslations } from 'next-intl/server';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@workspace/ui';
 
 import { routes } from '@/shared/config';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('home');
+  return { title: t('metadata_title') };
+}
 
 export async function HomePage() {
   const t = await getTranslations('home');

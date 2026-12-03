@@ -7,7 +7,9 @@
     ".": "./src/core/index.ts",
     "./plugin": "./src/next/plugin/index.ts",
     "./server": "./src/next/server/index.ts",
-    "./client": "./src/next/client/index.ts"
+    "./client": "./src/next/client/index.ts",
+    "./navigation": "./src/next/navigation/index.ts",
+    "./proxy": "./src/next/proxy/index.ts"
   },
   "bin": {
     "i18n-messages": "./src/cli/index.ts"

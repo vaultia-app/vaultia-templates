@@ -93,14 +93,14 @@ Errors thrown from a Server Action are masked in production, so actions return `
 
 ## Use in apps/web
 
-The app wraps the package in `@/shared/api`:
+The app wraps the package's values in `@/shared/api`. Its types are global, under the `Vaultia` namespace (`Vaultia.ContractError`, `Vaultia.ActionResult<T>`…, declared in `apps/web/types/vaultia.d.ts`), so they need no import:
 
 ```ts
 // Fetching: every failure is an AppError (HttpError for error responses)
 const todos = await http<Todo[]>('/todos');
 
 // Server Action
-export async function addTodoAction(title: string): Promise<ActionResult> {
+export async function addTodoAction(title: string): Promise<Vaultia.ActionResult> {
   if (!title.trim()) return fail(createError('validation_failed', { fields: [{ field: 'title', code: 'required' }] }));
   return runAction(async () => {
     await createTodo(title);

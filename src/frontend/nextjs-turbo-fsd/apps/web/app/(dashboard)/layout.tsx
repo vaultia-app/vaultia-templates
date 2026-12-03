@@ -1,1 +1,1 @@
-export { DashboardShell as default } from '@/widgets/dashboard-shell';
+export { DashboardLayout as default } from '@/app';

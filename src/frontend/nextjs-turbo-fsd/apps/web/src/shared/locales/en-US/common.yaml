@@ -1,11 +1,13 @@
-# Common: strings shared by every screen (app shell, navigation, language picker).
+# Common: strings shared by every screen (sidebar, header, language picker).
 # Before editing, read the localization guide: packages/i18n/README.md
 # Comments give translators context. Keep them in every locale and do not translate them.
 
 # Product name shown at the top of the sidebar. Usually not translated.
 app_name: Acme
-# Sidebar navigation links.
+# Sidebar navigation.
 nav:
+  # Accessible label of the sidebar menu (read by screen readers as “… navigation”).
+  label: Main
   home: Home
   todos: Todos
 # Language picker. Language names come from the i18n config, not from this file.

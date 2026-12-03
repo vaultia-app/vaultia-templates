@@ -2,6 +2,8 @@
 # Before editing, read the localization guide: packages/i18n/README.md
 # Comments give translators context. Keep them in every locale and do not translate them.
 
+# Browser tab title of the home page.
+metadata_title: Trang chủ
 # Card heading on the home page.
 title: Xin chào
 # Card subtitle. Product and technology names are not translated.

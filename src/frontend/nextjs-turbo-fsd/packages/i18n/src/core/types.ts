@@ -6,6 +6,14 @@ export interface MessageTree {
 /** Lazily imports one locale's compiled messages. */
 export type MessagesLoader = () => Promise<{ default: MessageTree }>;
 
+/**
+ * Where the locale lives in the URL (next-intl's `localePrefix`):
+ * - `never`: no prefix (`/todos`); the locale comes from the cookie, then `Accept-Language`.
+ * - `always`: every URL has one (`/en-US/todos`); routes live under `app/[locale]` and `proxy.ts` redirects bare URLs.
+ * - `as-needed`: like `always`, but the default locale has no prefix.
+ */
+export type LocalePrefixMode = 'never' | 'always' | 'as-needed';
+
 export interface LocaleCookieOptions {
   /** Cookie that stores the chosen locale. Default: `NEXT_LOCALE`. */
   name: string;
@@ -25,6 +33,8 @@ export interface I18nOptions<L extends string> {
   messages: Record<NoInfer<L>, MessagesLoader>;
   /** Display names for the language picker. Default: each language's own name from `Intl.DisplayNames`. */
   names?: Partial<Record<NoInfer<L>, string>>;
+  /** Locale in the URL. Default: `never` (cookie only). */
+  localePrefix?: LocalePrefixMode;
   cookie?: Partial<LocaleCookieOptions>;
 }
 
