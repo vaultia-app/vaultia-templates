@@ -89,7 +89,7 @@ bun run lint         # ESLint (Next + FSD public API + token rules) and the loca
 bun run fsd:check    # Steiger: full Feature-Sliced Design rules (layers, slices, public APIs); fsd:fix in apps/web auto-fixes
 bun run typecheck    # next typegen + tsc
 bun run format       # Prettier: format every file
-bun run test         # package unit tests (bun test)
+bun run test         # unit tests (bun test): packages and apps/web (*.test.ts next to the code)
 bun run check        # lint + typecheck + theme:check + test (Turborepo) + prettier --check
 bun run build
 ```
