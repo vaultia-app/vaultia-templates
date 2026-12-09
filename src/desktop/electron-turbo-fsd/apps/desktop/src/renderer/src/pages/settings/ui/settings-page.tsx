@@ -1,0 +1,5 @@
+import { SettingsLayout, SettingsGroup, SettingsRow } from '@workspace/desktop-ui';
+import type { Layout } from '../../../shared/lib/layout';
+export function SettingsPage({ theme, onTheme, onReset }: { theme: Layout['theme']; onTheme(value: Layout['theme']): void; onReset(): void }) {
+ return <SettingsLayout title="Settings"><SettingsGroup title="Appearance"><SettingsRow label="Theme" description="Follow the operating system or choose an appearance."><select aria-label="Theme" value={theme} className="rounded-md border bg-background px-2 py-1 text-sm" onChange={e => { const value = e.target.value; if (value === 'light' || value === 'dark' || value === 'system') onTheme(value); }}><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></SettingsRow></SettingsGroup><SettingsGroup title="Workspace"><SettingsRow label="Reset layout" description="Restore the default workspace layout."><button className="rounded-md border px-3 py-1 text-sm hover:bg-accent" onClick={onReset}>Reset</button></SettingsRow></SettingsGroup></SettingsLayout>;
+}
