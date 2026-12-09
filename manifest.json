@@ -367,6 +367,49 @@
         "prettier.config.mjs",
         "turbo.json"
       ]
+    },
+    "desktop/electron-turbo-fsd": {
+      "description": "Electron Vite desktop starter with Clean Architecture, FSD, pnpm and Turbo.",
+      "used_by": [],
+      "files": [
+        ".gitignore",
+        "AGENTS.md",
+        "README.md",
+        "apps/desktop/electron.vite.config.ts",
+        "apps/desktop/package.json",
+        "apps/desktop/src/main/application/get-app-info.test.ts",
+        "apps/desktop/src/main/application/get-app-info.ts",
+        "apps/desktop/src/main/domain/app-info.ts",
+        "apps/desktop/src/main/index.ts",
+        "apps/desktop/src/main/infrastructure/system/app-info.ts",
+        "apps/desktop/src/main/ipc/register.ts",
+        "apps/desktop/src/preload/index.ts",
+        "apps/desktop/src/renderer/index.html",
+        "apps/desktop/src/renderer/src/app/app.tsx",
+        "apps/desktop/src/renderer/src/app/styles.css",
+        "apps/desktop/src/renderer/src/main.tsx",
+        "apps/desktop/src/renderer/src/shared/api/index.ts",
+        "apps/desktop/src/shared/ipc/contract.ts",
+        "apps/desktop/tsconfig.json",
+        "package.json",
+        "packages/desktop-ui/README.md",
+        "packages/ui/README.md",
+        "pnpm-workspace.yaml",
+        "turbo.json"
+      ]
+    },
+    "desktop/desktop-ui-react-kit": {
+      "description": "Controlled desktop UI components extending Base UI.",
+      "used_by": [],
+      "files": [
+        "AGENTS.md",
+        "README.md",
+        "package.json",
+        "src/components/organisms/desktop-shell/desktop-shell.tsx",
+        "src/components/organisms/desktop-shell/index.ts",
+        "src/index.ts",
+        "tsconfig.json"
+      ]
     }
   }
 }

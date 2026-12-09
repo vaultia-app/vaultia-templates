@@ -10,6 +10,9 @@ Starter kits and code templates used by [Vaultia Skills](https://github.com/vaul
 | [`frontend/base-ui-react-kit`](src/frontend/base-ui-react-kit) | `ui-ux-design` | React UI kit (~60 Base UI + Tailwind v4 + `cva` components), DTCG design tokens with themes, and English/Vietnamese locales |
 | [`frontend/nextjs-turbo-fsd`](src/frontend/nextjs-turbo-fsd) | Standalone / upcoming | Next.js App Router + Turborepo + Feature-Sliced Design monorepo skeleton with shared ESLint, TypeScript, and Steiger configs |
 
+| [`desktop/electron-turbo-fsd`](src/desktop/electron-turbo-fsd) | Standalone / experimental | Electron Vite, Clean Architecture, FSD and pnpm/Turbo starter |
+| [`desktop/desktop-ui-react-kit`](src/desktop/desktop-ui-react-kit) | Standalone / experimental | Desktop shell components extending the Base UI kit |
+
 All templates live under `src/` and are indexed in [`manifest.json`](manifest.json).
 
 ## Using a template

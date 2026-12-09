@@ -1,0 +1,15 @@
+{
+  "name": "vaultia-electron-starter",
+  "private": true,
+  "packageManager": "pnpm@10.20.0",
+  "scripts": {
+    "dev": "pnpm --filter @workspace/desktop dev",
+    "build": "turbo run build",
+    "check": "turbo run typecheck test",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0"
+  }
+}

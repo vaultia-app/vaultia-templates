@@ -1,0 +1,5 @@
+@import 'tailwindcss';
+@import '@workspace/ui/styles/theme.css';
+@source '../../../../../../packages/ui/src';
+@source '../../../../../../packages/desktop-ui/src';
+@layer base { body { @apply bg-background text-foreground antialiased; } }
