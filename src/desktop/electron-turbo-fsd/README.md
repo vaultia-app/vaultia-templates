@@ -1,6 +1,6 @@
 # Electron desktop starter
 
-Copy this template and the Base UI and desktop UI kits into `packages/ui` and `packages/desktop-ui`. Use pnpm on Node 22+. Run `pnpm install`, `pnpm dev`, `pnpm check` and `pnpm build`. See `AGENTS.md` for process boundaries. This initial scaffold uses native window controls; custom titlebar and persistent layouts are subsequent milestones.
+Copy this template and both UI kits into a new project. Use pnpm and Node 22+.
 
 ```sh
 npx degit vaultia-app/vaultia-templates/src/desktop/electron-turbo-fsd my-app
@@ -10,3 +10,7 @@ npx degit vaultia-app/vaultia-templates/src/desktop/desktop-ui-react-kit package
 pnpm install
 pnpm dev
 ```
+
+Run `pnpm check`, `pnpm build`, then `pnpm --filter @workspace/desktop package` for local unsigned packaging. Use native controls by default. Change appId and productName before distributing a new application, never for an existing user's app.
+
+Home, Gallery and Settings demonstrate tabs, activity rail, resizable sidebars, inspector, focus, search (Cmd/Ctrl+K), theme and versioned layout restoration. All are examples, not product features. See [architecture](docs/architecture.md) and [rules](AGENTS.md). Platform smoke tests and signing are required before release.

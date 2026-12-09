@@ -1,1 +1,1 @@
-export { WorkspaceShell, type Page } from './ui/workspace-shell';
+export { WorkspaceShell } from './ui/workspace-shell';

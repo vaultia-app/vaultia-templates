@@ -1,7 +1,16 @@
 import type { ReactNode } from 'react';
-import { DesktopShell } from '@workspace/desktop-ui';
+import { ActivityBar, DesktopShell, TabBar, TitleBar } from '@workspace/desktop-ui';
 import { Button } from '@workspace/ui';
-export type Page = 'Home' | 'Settings';
-export function WorkspaceShell({ page, onPageChange, collapsed, onToggle, status, children }: { page: Page; onPageChange(page: Page): void; collapsed: boolean; onToggle(): void; status: string; children: ReactNode }) {
-  return <DesktopShell sidebar={collapsed ? undefined : <nav className="grid gap-1 p-2" aria-label="Workspace">{(['Home','Settings'] as const).map(name => <Button key={name} aria-current={page === name ? 'page' : undefined} variant={page === name ? 'secondary' : 'ghost'} onClick={() => onPageChange(name)}>{name}</Button>)}</nav>} toolbar={<><Button variant="ghost" aria-expanded={!collapsed} onClick={onToggle}>Sidebar</Button><span>{page}</span></>} status={status}>{children}</DesktopShell>;
+import { pages, type Layout, type Page } from '../../../shared/lib/layout';
+const icons = { Home: '⌂', Gallery: '▦', Settings: '⚙' };
+export function WorkspaceShell({ layout, onChange, onPage, onClose, onSearch, status, children }: { layout: Layout; onChange(patch: Partial<Layout>): void; onPage(page: Page): void; onClose(page: Page): void; onSearch(): void; status: string; children: ReactNode }) {
+ const { page, sidebar, inspector, left, right, tabs } = layout;
+ const isPage = (id: string): id is Page => pages.some(p => p === id);
+ return <DesktopShell titlebar={<TitleBar actions={<Button variant="ghost" onClick={onSearch}>Search <span className="text-xs text-muted-foreground">⌘/Ctrl K</span></Button>}>Vaultia Desktop</TitleBar>}
+ activity={<ActivityBar items={pages.map(p => ({id:p,label:p,icon:icons[p]}))} active={page} onSelect={id => {if(isPage(id)) onPage(id);}}/>}
+ sidebar={sidebar ? <nav className="grid gap-1 p-2" aria-label="Workspace">{pages.map(name => <Button key={name} aria-current={page === name ? 'page' : undefined} variant={page === name ? 'secondary' : 'ghost'} onClick={() => onPage(name)}>{name}</Button>)}</nav> : undefined}
+ sidebarWidth={left} onSidebarResize={width => onChange({left:width})} inspectorWidth={right} onInspectorResize={width => onChange({right:width})}
+ inspector={inspector ? <div className="space-y-3 p-3"><h2 className="text-sm font-medium">Inspector</h2><p className="text-xs text-muted-foreground">Current page: {page}</p></div> : undefined}
+ toolbar={<><Button variant="ghost" aria-label="Toggle sidebar" aria-expanded={sidebar} onClick={() => onChange({sidebar:!sidebar})}>☰</Button><TabBar tabs={tabs.map(p => ({id:p,label:p,closable:p !== 'Home'}))} active={page} onSelect={id => {if(isPage(id)) onPage(id);}} onClose={id => {if(isPage(id)) onClose(id);}}/><Button variant="ghost" aria-expanded={inspector} onClick={() => onChange({inspector:!inspector})}>Inspector</Button><Button variant="ghost" onClick={() => onChange({sidebar:false,inspector:false})}>Focus</Button></>}
+ status={status}>{children}</DesktopShell>;
 }

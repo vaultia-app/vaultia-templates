@@ -1,0 +1,1 @@
+module.exports = { appId: 'dev.vaultia.desktop.starter', productName: 'Vaultia Desktop Starter', directories: { output: 'dist' }, files: ['out/**/*', 'package.json'], npmRebuild: false, mac: { target: ['dmg'] }, win: { target: ['nsis'] }, linux: { target: ['AppImage'] } };

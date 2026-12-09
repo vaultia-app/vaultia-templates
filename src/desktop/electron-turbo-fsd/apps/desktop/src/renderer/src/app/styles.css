@@ -3,3 +3,5 @@
 @source '../../../../../../packages/ui/src';
 @source '../../../../../../packages/desktop-ui/src';
 @layer base { body { @apply bg-background text-foreground antialiased; } }
+.desktop-drag { -webkit-app-region: drag; }
+.desktop-no-drag, .desktop-drag button, .desktop-drag input { -webkit-app-region: no-drag; }

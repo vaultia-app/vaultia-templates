@@ -1,14 +1,21 @@
 import { useEffect, useState } from 'react';
 import { HomePage } from '../pages/home';
+import { GalleryPage } from '../pages/gallery';
 import { SettingsPage } from '../pages/settings';
-import { WorkspaceShell, type Page } from '../widgets/desktop-shell';
+import { WorkspaceShell } from '../widgets/desktop-shell';
+import { SearchDialog } from '../features/global-search';
 import { getAppInfo } from '../shared/api';
+import { initialLayout, readLayout, saveLayout, type Layout, type Page } from '../shared/lib/layout';
 export function App() {
-  const [page, setPage] = useState<Page>('Home');
-  const [info, setInfo] = useState('Loading…');
-  const [collapsed, setCollapsed] = useState(false);
-  const [dark, setDark] = useState(false);
-  useEffect(() => { void getAppInfo().then(x => setInfo(x.name + ' · ' + x.version)).catch(() => setInfo('Unavailable')); }, []);
-  useEffect(() => { document.documentElement.classList.toggle('dark', dark); }, [dark]);
-  return <WorkspaceShell page={page} onPageChange={setPage} collapsed={collapsed} onToggle={() => setCollapsed(x => !x)} status={info}>{page === 'Settings' ? <SettingsPage dark={dark} onToggle={() => setDark(x => !x)} /> : <HomePage />}</WorkspaceShell>;
+ const [layout, setLayout] = useState(readLayout);
+ const [info, setInfo] = useState('Loading…');
+ const [search, setSearch] = useState(false);
+ const patch = (value: Partial<Layout>) => setLayout(old => ({...old,...value}));
+ const openPage = (page: Page) => setLayout(old => ({...old,page,tabs:old.tabs.includes(page)?old.tabs:[...old.tabs,page]}));
+ const closePage = (page: Page) => { if(page==='Home') return; setLayout(old => ({...old,tabs:old.tabs.filter(p=>p!==page),page:old.page===page?'Home':old.page})); };
+ useEffect(() => { void getAppInfo().then(x => setInfo(x.name+' · '+x.version)).catch(()=>setInfo('Unavailable')); }, []);
+ useEffect(() => { const media=matchMedia('(prefers-color-scheme: dark)'); const apply=()=>document.documentElement.classList.toggle('dark',layout.theme==='dark'||(layout.theme==='system'&&media.matches)); apply();media.addEventListener('change',apply);return()=>media.removeEventListener('change',apply); },[layout.theme]);
+ useEffect(() => { const timer=setTimeout(()=>saveLayout(layout),150);return()=>clearTimeout(timer); },[layout]);
+ useEffect(() => { const handler=(e:KeyboardEvent)=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setSearch(x=>!x);}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler); },[]);
+ return <><WorkspaceShell layout={layout} onChange={patch} onPage={openPage} onClose={closePage} onSearch={()=>setSearch(true)} status={info}>{layout.page==='Settings'?<SettingsPage theme={layout.theme} onTheme={theme=>patch({theme})} onReset={()=>setLayout(initialLayout)}/>:layout.page==='Gallery'?<GalleryPage/>:<HomePage/>}</WorkspaceShell><SearchDialog open={search} onClose={()=>setSearch(false)} onSelect={openPage}/></>;
 }
