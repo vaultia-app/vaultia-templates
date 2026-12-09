@@ -412,8 +412,18 @@
         "AGENTS.md",
         "README.md",
         "package.json",
+        "src/components/organisms/activity-bar/activity-bar.tsx",
+        "src/components/organisms/activity-bar/index.ts",
         "src/components/organisms/desktop-shell/desktop-shell.tsx",
         "src/components/organisms/desktop-shell/index.ts",
+        "src/components/organisms/settings-layout/index.ts",
+        "src/components/organisms/settings-layout/settings-layout.tsx",
+        "src/components/organisms/split-panel/index.ts",
+        "src/components/organisms/split-panel/split-panel.tsx",
+        "src/components/organisms/tab-bar/index.ts",
+        "src/components/organisms/tab-bar/tab-bar.tsx",
+        "src/components/organisms/title-bar/index.ts",
+        "src/components/organisms/title-bar/title-bar.tsx",
         "src/index.ts",
         "tsconfig.json"
       ]
