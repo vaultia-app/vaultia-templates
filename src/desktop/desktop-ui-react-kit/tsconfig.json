@@ -6,7 +6,15 @@
     "jsx": "react-jsx",
     "strict": true,
     "noEmit": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "paths": {
+      "@workspace/ui": [
+        "../ui/src/index.ts"
+      ],
+      "@workspace/ui/*": [
+        "../ui/src/*"
+      ]
+    }
   },
   "include": [
     "src"

@@ -22,6 +22,12 @@
       ],
       "@shared/*": [
         "src/shared/*"
+      ],
+      "@workspace/ui": [
+        "../../packages/ui/src/index.ts"
+      ],
+      "@workspace/ui/*": [
+        "../../packages/ui/src/*"
       ]
     }
   },

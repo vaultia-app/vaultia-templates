@@ -89,7 +89,7 @@ def validate(root: Path = ROOT) -> list[str]:
             if p.is_file() and p.name not in IGNORED_FILES and not IGNORED_DIRS.intersection(p.relative_to(folder).parts)
         ]
         ignored = git_ignored(root, candidates)
-        actual = {str(p.relative_to(folder)) for p in candidates if p not in ignored}
+        actual = {p.relative_to(folder).as_posix() for p in candidates if p not in ignored}
         for rel in sorted(actual - set(files)):
             errors.append(f"{where}: {rel} exists but is not listed in files")
         for doc in folder.rglob("*.md"):

@@ -1,12 +1,5 @@
 name: Desktop example
 on:
-  pull_request:
-    paths:
-      - 'src/desktop/**'
-      - 'src/frontend/base-ui-react-kit/**'
-      - 'scripts/create-desktop.py'
-      - 'manifest.json'
-      - '.github/workflows/desktop-example.yml'
   workflow_dispatch:
 permissions:
   contents: read
