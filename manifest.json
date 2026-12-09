@@ -372,6 +372,7 @@
       "description": "Electron Vite desktop starter with Clean Architecture, FSD, pnpm and Turbo.",
       "used_by": [],
       "files": [
+        ".github/workflows/ci.yml",
         ".gitignore",
         "AGENTS.md",
         "README.md",
