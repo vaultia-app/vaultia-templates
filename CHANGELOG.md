@@ -4,6 +4,22 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-10
+
+### Added
+- Electron + Turborepo + Feature-Sliced Design starter (`desktop/electron-turbo-fsd`), with a Clean Architecture main process, sandboxed preload, typed IPC, and example Home, Gallery, and Settings screens.
+- Desktop React UI kit (`desktop/desktop-ui-react-kit`) extending Base UI with an Orca-inspired shell, activity bar, title bar, workspace tabs, resizable panels, and settings layout.
+- Example command palette, focus mode, light/dark/system themes, and versioned workspace layout restoration.
+- Python bootstrap script to compose the Electron starter with both UI kits.
+- Optional manual cross-platform Electron build and packaging workflow.
+
+### Changed
+- Registry CI now validates the composed desktop example on Linux using typechecking and unit tests without downloading the Electron runtime binary. Full Electron builds and packaging are opt-in.
+- Updated Recharts in the Base UI React kit to 3.11.3.
+
+### Fixed
+- Normalized manifest paths across operating systems and resolved workspace UI aliases in desktop TypeScript configurations.
+
 ## [0.2.0] - 2026-12-03
 
 ### Added
