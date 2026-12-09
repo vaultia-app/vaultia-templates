@@ -1,0 +1,42 @@
+name: Desktop example
+on:
+  pull_request:
+    paths:
+      - 'src/desktop/**'
+      - 'src/frontend/base-ui-react-kit/**'
+      - 'scripts/create-desktop.py'
+      - 'manifest.json'
+      - '.github/workflows/desktop-example.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.20.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python scripts/validate.py
+      - run: python scripts/create-desktop.py desktop-example
+      - run: pnpm install --no-frozen-lockfile
+        working-directory: desktop-example
+      - run: pnpm check
+        working-directory: desktop-example
+      - run: pnpm build
+        working-directory: desktop-example
+      - run: pnpm --filter @workspace/desktop exec electron-builder --dir --config electron-builder.config.cjs
+        working-directory: desktop-example
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'

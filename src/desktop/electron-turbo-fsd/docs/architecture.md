@@ -7,3 +7,5 @@ Renderer follows FSD and composes the controlled desktop kit. Base UI owns token
 Orca's MIT-licensed style guide is a visual reference, not copied code: https://github.com/stablyai/orca/blob/main/docs/STYLEGUIDE.md . Adopt quiet chrome, compact rows, pill tabs and hairline panel seams. Do not include agent or terminal product features in the starter.
 
 Native title controls are the compatibility baseline; custom frameless controls need platform-specific validation before enabling. The title bar component is available for that future integration.
+
+The example uses a single-instance lock, native application menus, denied web permissions by default and startup/renderer failure logging. It intentionally does not include auto-update, a database, signing credentials or product-specific features. The registry workflow composes a fresh example and checks it on all three desktop platforms; visual review remains manual.

@@ -1,6 +1,15 @@
 # Electron desktop starter
 
-Copy this template and both UI kits into a new project. Use pnpm and Node 22+.
+Copy this template and both UI kits into a new project. Use pnpm and Node 22+. From a checkout of the template registry, the preferred bootstrap is:
+
+```sh
+python3 scripts/create-desktop.py ../my-app
+cd ../my-app
+pnpm install
+pnpm dev
+```
+
+Alternatively, copy the three templates manually:
 
 ```sh
 npx degit vaultia-app/vaultia-templates/src/desktop/electron-turbo-fsd my-app
