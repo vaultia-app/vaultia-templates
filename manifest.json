@@ -367,6 +367,44 @@
         "prettier.config.mjs",
         "turbo.json"
       ]
+    },
+    "backend/nestjs-turbo-typeorm": {
+      "description": "NestJS API in a Turborepo workspace with PostgreSQL and TypeORM, shared Zod contracts, feature modules, base service and repository classes, and consistent HTTP errors.",
+      "used_by": [],
+      "files": [
+        ".gitignore",
+        "README.md",
+        "apps/api/.env.example",
+        "apps/api/eslint.config.mjs",
+        "apps/api/nest-cli.json",
+        "apps/api/package.json",
+        "apps/api/src/app.module.ts",
+        "apps/api/src/common/errors/app-exception.filter.ts",
+        "apps/api/src/common/errors/app.exception.ts",
+        "apps/api/src/common/pipes/zod-validation.pipe.ts",
+        "apps/api/src/common/repositories/base.repository.ts",
+        "apps/api/src/common/services/base.service.ts",
+        "apps/api/src/database/data-source.ts",
+        "apps/api/src/database/migrations/.gitkeep",
+        "apps/api/src/database/migrations/1760000000000-CreateUsers.ts",
+        "apps/api/src/main.ts",
+        "apps/api/src/modules/health/health.controller.ts",
+        "apps/api/src/modules/health/health.module.ts",
+        "apps/api/src/modules/users/user.entity.ts",
+        "apps/api/src/modules/users/users.controller.ts",
+        "apps/api/src/modules/users/users.module.ts",
+        "apps/api/src/modules/users/users.repository.ts",
+        "apps/api/src/modules/users/users.service.ts",
+        "apps/api/tsconfig.json",
+        "docker/compose.yml",
+        "package.json",
+        "packages/contracts/package.json",
+        "packages/contracts/src/index.ts",
+        "packages/contracts/src/users.contract.ts",
+        "packages/contracts/tsconfig.json",
+        "tsconfig.json",
+        "turbo.json"
+      ]
     }
   }
 }

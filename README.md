@@ -9,6 +9,7 @@ Starter kits and code templates used by [Vaultia Skills](https://github.com/vaul
 | [`requirements/docs-starter`](src/requirements/docs-starter) | `product-requirements` | Standard `docs/` structure for product requirements: overview, business model, requirements, per-feature specs, and working notes |
 | [`frontend/base-ui-react-kit`](src/frontend/base-ui-react-kit) | `ui-ux-design` | React UI kit (~60 Base UI + Tailwind v4 + `cva` components), DTCG design tokens with themes, and English/Vietnamese locales |
 | [`frontend/nextjs-turbo-fsd`](src/frontend/nextjs-turbo-fsd) | Standalone / upcoming | Next.js App Router + Turborepo + Feature-Sliced Design monorepo skeleton with shared ESLint, TypeScript, and Steiger configs |
+| [`backend/nestjs-turbo-typeorm`](src/backend/nestjs-turbo-typeorm) | Standalone / upcoming | NestJS + Turborepo API with TypeORM, PostgreSQL, shared Zod contracts, feature modules, base service/repository, and consistent errors |
 
 All templates live under `src/` and are indexed in [`manifest.json`](manifest.json).
 
