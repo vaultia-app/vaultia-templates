@@ -26,6 +26,7 @@ The API listens on `http://localhost:3001`. Swagger is available at `/docs`; hea
 apps/api/                 NestJS application
   src/modules/users/       Example feature module
 packages/contracts/       Runtime schemas and inferred API types
+packages/database/        Drizzle schema, migration config, SQL migrations, and snapshots
 packages/nestjs-common/   Shared errors, pipes, base classes, decorators, middleware, interceptors, constants, enums, and utilities
 ```
 
@@ -41,7 +42,7 @@ Import shared framework utilities from `@repo/nestjs-common`. `configureHttp(app
 
 ## Persistence
 
-Entities are registered explicitly in `TypeOrmModule.forFeature`. `BaseRepository` provides common CRUD operations over a TypeORM repository, while feature repositories add domain-specific queries. `BaseService` keeps common CRUD behavior small; override or use feature methods when business rules need orchestration. Use migrations for schema changes. `synchronize` is disabled.
+Entities are registered explicitly in `TypeOrmModule.forFeature`. `BaseRepository` provides common CRUD operations over a TypeORM repository, while feature repositories add domain-specific queries. `BaseService` keeps common CRUD behavior small; override or use feature methods when business rules need orchestration. TypeORM handles application queries; Drizzle Kit in `packages/database` owns schema migrations and snapshots. Keep `packages/database/src/schema.ts` aligned with the TypeORM entities, then run `bun run db:generate` and commit both the SQL migration and snapshot. `synchronize` is disabled.
 
 ## Errors
 
@@ -56,8 +57,8 @@ bun run typecheck       # TypeScript checks
 bun run lint            # ESLint
 bun run db:up           # start local PostgreSQL
 bun run db:down          # stop local PostgreSQL
-bun run db:migrate      # run TypeORM migrations
-bun --cwd apps/api run migration:generate src/database/migrations/AddSomething -d src/database/data-source.ts
+bun run db:migrate      # apply Drizzle SQL migrations
+bun run db:generate     # generate a migration and snapshot from packages/database/src/schema.ts
 ```
 
 Set `DATABASE_URL` in `apps/api/.env`. Never enable TypeORM schema synchronization outside throwaway local experiments.

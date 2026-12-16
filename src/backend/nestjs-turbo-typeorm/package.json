@@ -10,8 +10,8 @@
     "typecheck": "turbo run typecheck",
     "db:up": "docker compose -f docker/compose.yml up -d postgres",
     "db:down": "docker compose -f docker/compose.yml down",
-    "db:migrate": "bun --cwd apps/api run migration:run",
-    "db:generate": "bun --cwd apps/api run migration:generate"
+    "db:migrate": "bun run --cwd packages/database migrate",
+    "db:generate": "bun run --cwd packages/database generate"
   },
   "devDependencies": {
     "prettier": "^3.6.2",
