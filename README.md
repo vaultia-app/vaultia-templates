@@ -39,3 +39,7 @@ See each template's own `README.md` for setup and conventions.
 
 > [!NOTE]
 > Skills fetch templates live from `main`, so avoid renaming or removing existing template IDs or paths referenced by skills. Publish breaking changes under a new template ID (e.g. `requirements/docs-starter-v2`).
+
+## License
+
+MIT, see [`LICENSE`](LICENSE). Some templates contain code adapted from third-party projects; their notices are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). The Base UI React kit carries its own copy of both files, so a copied kit keeps them.

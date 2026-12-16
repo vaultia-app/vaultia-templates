@@ -27,7 +27,9 @@
       "used_by": [],
       "files": [
         "AGENTS.md",
+        "LICENSE",
         "README.md",
+        "THIRD_PARTY_NOTICES.md",
         "package.json",
         "scripts/build-theme.mjs",
         "src/components/atoms/avatar/avatar.tsx",
