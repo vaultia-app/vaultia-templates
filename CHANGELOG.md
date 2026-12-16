@@ -4,12 +4,15 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-16
+
 ### Added
 - MIT `LICENSE` for the repository, and a copy in the Base UI React kit so the kit keeps it when copied into a project.
 - `THIRD_PARTY_NOTICES.md` with the shadcn/ui MIT notice for the kit components adapted from it, and the licenses of the kit's package dependencies. The kit carries its own copy.
 
 ### Changed
 - The Base UI React kit README says its components are adapted from shadcn/ui and points to the license and notices.
+- CI workflows use `actions/checkout` v7, `actions/setup-node` v7, `actions/setup-python` v7, and `pnpm/action-setup` v6.
 
 ## [0.3.0] - 2026-12-10
 
