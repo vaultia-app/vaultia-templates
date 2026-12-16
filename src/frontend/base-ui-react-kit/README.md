@@ -7,7 +7,7 @@ A ready-to-use UI kit for React apps: about 60 components on **Base UI** primiti
 - No business logic: works for any product (portals, dashboards, admin tools)
 - Rules for AI agents in [`AGENTS.md`](AGENTS.md)
 
-Inspired by how shadcn/ui builds components (open code you own, `cva` variants, `data-slot`, CSS-variable theming), without depending on the shadcn CLI.
+Many components are adapted from [shadcn/ui](https://github.com/shadcn-ui/ui) (MIT): open code you own, `cva` variants, `data-slot`, CSS-variable theming, without depending on the shadcn CLI. The kit is under the MIT License in [`LICENSE`](LICENSE); third-party notices are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Keep both files with every copy of the kit.
 
 ## Use it in a project
 
