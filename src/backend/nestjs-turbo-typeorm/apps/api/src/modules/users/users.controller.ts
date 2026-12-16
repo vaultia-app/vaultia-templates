@@ -5,7 +5,7 @@ import {
   type CreateUserInput,
   type UpdateUserInput,
 } from '@repo/contracts';
-import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
+import { ZodValidationPipe } from '@repo/nestjs-common';
 import { UserEntity } from './user.entity';
 import { UsersService } from './users.service';
 

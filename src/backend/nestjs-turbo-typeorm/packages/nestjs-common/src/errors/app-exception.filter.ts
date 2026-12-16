@@ -6,7 +6,9 @@ import {
   HttpStatus,
   Logger,
 } from '@nestjs/common';
-import { Request, Response } from 'express';
+import type { Request, Response } from 'express';
+import { ErrorCode } from '../enums/error-code.enum';
+import { toErrorMessage } from '../utils/to-error-message.util';
 
 @Catch()
 export class AppExceptionFilter implements ExceptionFilter {
@@ -16,9 +18,8 @@ export class AppExceptionFilter implements ExceptionFilter {
     const context = host.switchToHttp();
     const response = context.getResponse<Response>();
     const request = context.getRequest<Request>();
-    const statusCode = exception instanceof HttpException
-      ? exception.getStatus()
-      : HttpStatus.INTERNAL_SERVER_ERROR;
+    const isHttpException = exception instanceof HttpException;
+    const statusCode = isHttpException ? exception.getStatus() : HttpStatus.INTERNAL_SERVER_ERROR;
     const body = exception instanceof HttpException ? exception.getResponse() : undefined;
     const details = typeof body === 'object' && body !== null ? body as Record<string, unknown> : {};
 
@@ -28,8 +29,15 @@ export class AppExceptionFilter implements ExceptionFilter {
 
     response.status(statusCode).json({
       statusCode,
-      code: typeof details.code === 'string' ? details.code : 'HTTP_ERROR',
-      message: typeof details.message === 'string' ? details.message : 'Unexpected server error',
+      code: typeof details.code === 'string'
+        ? details.code
+        : isHttpException
+          ? ErrorCode.HttpError
+          : ErrorCode.InternalServerError,
+      message: toErrorMessage(
+        typeof body === 'string' ? body : details.message,
+        isHttpException ? 'Request failed' : 'Unexpected server error',
+      ),
       path: request.url,
       timestamp: new Date().toISOString(),
     });

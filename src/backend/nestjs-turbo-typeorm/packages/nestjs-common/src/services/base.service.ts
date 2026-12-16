@@ -1,5 +1,6 @@
 import { DeepPartial } from 'typeorm';
 import { AppException } from '../errors/app.exception';
+import { ErrorCode } from '../enums/error-code.enum';
 import { BaseRepository } from '../repositories/base.repository';
 
 export abstract class BaseService<TEntity extends { id: string }> {
@@ -15,7 +16,7 @@ export abstract class BaseService<TEntity extends { id: string }> {
   async findById(id: string): Promise<TEntity> {
     const entity = await this.repository.findById(id);
     if (!entity) {
-      throw new AppException('RESOURCE_NOT_FOUND', `${this.resourceName} was not found`, 404);
+      throw new AppException(ErrorCode.ResourceNotFound, `${this.resourceName} was not found`, 404);
     }
     return entity;
   }
@@ -27,14 +28,14 @@ export abstract class BaseService<TEntity extends { id: string }> {
   async update(id: string, data: DeepPartial<TEntity>): Promise<TEntity> {
     const entity = await this.repository.update(id, data);
     if (!entity) {
-      throw new AppException('RESOURCE_NOT_FOUND', `${this.resourceName} was not found`, 404);
+      throw new AppException(ErrorCode.ResourceNotFound, `${this.resourceName} was not found`, 404);
     }
     return entity;
   }
 
   async delete(id: string): Promise<void> {
     if (!(await this.repository.delete(id))) {
-      throw new AppException('RESOURCE_NOT_FOUND', `${this.resourceName} was not found`, 404);
+      throw new AppException(ErrorCode.ResourceNotFound, `${this.resourceName} was not found`, 404);
     }
   }
 }

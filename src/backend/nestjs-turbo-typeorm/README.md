@@ -1,6 +1,6 @@
 # NestJS + Turborepo + TypeORM
 
-A small Bun workspace for a NestJS API. It includes a PostgreSQL connection, migration setup, shared Zod contracts, a feature module example, base repository and service classes, and a consistent error response.
+A small Bun workspace for a NestJS API. It includes a PostgreSQL connection, migration setup, shared Zod contracts, shared NestJS decorators/interceptors/middleware/configuration, a feature module example, base repository and service classes, and a consistent error response.
 
 ## Requirements
 
@@ -24,9 +24,9 @@ The API listens on `http://localhost:3001`. Swagger is available at `/docs`; hea
 
 ```text
 apps/api/                 NestJS application
-  src/common/             Shared API infrastructure
   src/modules/users/       Example feature module
 packages/contracts/       Runtime schemas and inferred API types
+packages/nestjs-common/   Shared errors, pipes, base classes, decorators, middleware, interceptors, constants, enums, and utilities
 ```
 
 Each feature owns its controller, service, repository, entity, and module. Keep cross-feature behavior behind exported service methods; avoid building a global service locator.
@@ -34,6 +34,10 @@ Each feature owns its controller, service, repository, entity, and module. Keep 
 ## Contracts
 
 Define request and response schemas in `packages/contracts`. Infer TypeScript types from those schemas instead of maintaining a second type definition. Parse incoming payloads with the shared schema in a Nest pipe or DTO, and use the response schema in API clients and tests.
+
+## Shared NestJS utilities
+
+Import shared framework utilities from `@repo/nestjs-common`. `configureHttp(app)` installs the API prefix, request IDs, a request logging interceptor, and the global validation pipe. The package also exports `AppException`, `AppExceptionFilter`, `ZodValidationPipe`, `BaseRepository`, `BaseService`, `ErrorCode`, and `APP_CONSTANTS`. `@RequestId()` reads the request ID and `@CurrentUser()` reads `request.user` after authentication middleware or a guard attaches it. `@Public()` writes public-route metadata; add a guard that reads `IS_PUBLIC_KEY` before relying on that marker for authorization. Put reusable helpers in `packages/nestjs-common/src/utils` and export them from `src/index.ts`.
 
 ## Persistence
 

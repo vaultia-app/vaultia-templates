@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import type { CreateUserInput } from '@repo/contracts';
-import { BaseService } from '../../common/services/base.service';
+import { BaseService } from '@repo/nestjs-common';
 import { UserEntity } from './user.entity';
 import { UsersRepository } from './users.repository';
 
